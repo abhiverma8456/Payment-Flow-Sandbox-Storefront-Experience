@@ -52,16 +52,36 @@ if (!signedUser) {
       status: 'created',
       createdAt: new Date().toISOString(),
     };
+    localStorage.setItem(
+      'flowpay_checkout_customer',
+      JSON.stringify(order.customer),
+    );
 
     const button = form.querySelector('button[type="submit"]');
     button.disabled = true;
     button.textContent = 'Creating order…';
 
     try {
-      const createdOrders = await api('/orders', {
-        method: 'POST',
-        body: JSON.stringify(order),
-      });
+      let createdOrders;
+      try {
+        createdOrders = await api('/orders', {
+          method: 'POST',
+          body: JSON.stringify(order),
+        });
+      } catch (error) {
+        if (
+          error.message &&
+          /customer.{0,20}column/i.test(error.message)
+        ) {
+          const { customer, ...orderWithoutCustomer } = order;
+          createdOrders = await api('/orders', {
+            method: 'POST',
+            body: JSON.stringify(orderWithoutCustomer),
+          });
+        } else {
+          throw error;
+        }
+      }
       const createdOrder = createdOrders[0];
       if (!createdOrder?.id) {
         throw new Error('Supabase did not return the new order ID.');

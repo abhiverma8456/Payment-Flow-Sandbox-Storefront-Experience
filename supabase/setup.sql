@@ -33,15 +33,51 @@ create table if not exists public.transactions (
 alter table public.orders
   add column if not exists user_id uuid
   references auth.users(id) on delete cascade;
+alter table public.orders
+  add column if not exists customer jsonb;
+alter table public.orders
+  add column if not exists items jsonb;
+alter table public.orders
+  add column if not exists total numeric(10, 2);
+alter table public.orders
+  add column if not exists status text;
+alter table public.orders
+  add column if not exists created_at timestamptz;
+alter table public.orders
+  add column if not exists transaction_id text;
 alter table public.transactions
   add column if not exists user_id uuid
   references auth.users(id) on delete cascade;
+alter table public.transactions
+  add column if not exists order_id bigint
+  references public.orders(id) on delete cascade;
+alter table public.transactions
+  add column if not exists customer_name text;
+alter table public.transactions
+  add column if not exists amount numeric(10, 2);
+alter table public.transactions
+  add column if not exists status text;
+alter table public.transactions
+  add column if not exists scenario text;
+alter table public.transactions
+  add column if not exists created_at timestamptz;
+alter table public.transactions
+  add column if not exists message text;
+
+alter table public.orders
+  alter column items set default '[]'::jsonb,
+  alter column total set default 0,
+  alter column status set default 'created',
+  alter column created_at set default now();
+alter table public.transactions
+  alter column created_at set default now();
 
 alter table public.products enable row level security;
 alter table public.orders enable row level security;
 alter table public.transactions enable row level security;
 
 grant usage on schema public to anon, authenticated;
+grant usage, select on all sequences in schema public to authenticated;
 revoke all on public.products, public.orders, public.transactions
   from anon, authenticated;
 grant select on public.products to anon, authenticated;
@@ -112,3 +148,5 @@ where not exists (
   from public.products as existing
   where existing.name = seed.name
 );
+
+notify pgrst, 'reload schema';

@@ -10,9 +10,9 @@ A browser-based storefront and payment simulator built with HTML, CSS, JavaScrip
 2. In `js/common.js`, replace `YOUR_SUPABASE_PUBLISHABLE_KEY` in `SUPABASE_KEY` with that key.
    - Never use or expose the `service_role` key in browser code.
 3. Open the Supabase SQL Editor and run [`supabase/setup.sql`](supabase/setup.sql). It creates the expected tables, enables row-level security, adds owner-scoped policies, and seeds the six demo products.
-   - If you already created these tables, compare their column names and types with the SQL first. The script adds missing `user_id` columns to existing orders and transactions tables; `CREATE TABLE IF NOT EXISTS` does not add other missing columns.
+   - If you already created these tables, compare their column names and types with the SQL first. The script adds a missing `user_id` column to existing orders and transactions tables, and a missing `customer` JSON column to existing orders tables. `CREATE TABLE IF NOT EXISTS` does not add other missing columns.
    - Review any existing RLS policies on these tables. Supabase combines permissive policies, so remove or tighten old policies that grant broader access.
-4. In **Authentication → URL Configuration**, set the local app URL as the Site URL and allow it as a Redirect URL. Email confirmation may be enabled; when enabled, users must confirm their email before signing in.
+4. In **Authentication → Providers → Email**, disable **Confirm email** for direct account creation. In **Authentication → URL Configuration**, set the local app URL as the Site URL and allow it as a Redirect URL.
 
 ## Run the project
 

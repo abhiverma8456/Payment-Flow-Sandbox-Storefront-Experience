@@ -14,6 +14,24 @@ async function initPayment() {
 
   try {
     order = await apiRecord('orders', id);
+    if (!order.customer) {
+      try {
+        order.customer = JSON.parse(
+          localStorage.getItem('flowpay_checkout_customer'),
+        );
+      } catch {
+        order.customer = null;
+      }
+    }
+    if (!order.customer) {
+      const user = getCurrentUser();
+      order.customer = {
+        name: user?.name || 'Customer',
+        email: user?.email || '',
+        mobile: user?.mobile || '',
+        address: '',
+      };
+    }
     orderBox.innerHTML = `
       <div class="order-line">
         <span>Order ID</span>

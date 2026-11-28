@@ -74,11 +74,7 @@ registerForm.addEventListener('submit', async (event) => {
     const result = await signUpWithEmail({ email, password, name, mobile });
 
     if (!result.access_token) {
-      showAuthMessage(
-        'Account created. Check your email and confirm it before signing in.',
-        'success',
-      );
-      return;
+      await signInWithEmail(email, password);
     }
 
     showAuthMessage('Account created! You are now signed in.', 'success');
