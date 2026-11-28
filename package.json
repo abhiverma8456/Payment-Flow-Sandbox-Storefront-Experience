@@ -4,8 +4,8 @@
   "private": true,
   "description": "HTML, CSS, JavaScript and JSON Server payment sandbox demo",
   "scripts": {
-    "db": "json-server --watch db.json",
-    "db:modern": "json-server db.json"
+    "db": "node ./node_modules/json-server/lib/cli/bin.js --watch db.json",
+    "db:modern": "node ./node_modules/json-server/lib/cli/bin.js db.json"
   },
   "devDependencies": {
     "json-server": "^0.17.4"
