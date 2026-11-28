@@ -1,1 +1,63 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Transactions | FlowPay</title><link rel="stylesheet" href="css/style.css"></head><body><header class="site-header"><a class="brand" href="index.html">Flow<span>Pay</span></a><nav><a href="index.html">Home</a><a href="products.html">Shop</a><a class="active" href="admin.html">Dashboard</a><a class="cart-link" href="cart.html">Cart <span id="cart-count">0</span></a></nav></header><main class="page"><div class="page-heading"><p class="eyebrow">SANDBOX ADMIN</p><h1>Transactions</h1><p>Monitor demo orders and payment outcomes.</p></div><div id="stats" class="stats-grid"></div><div class="panel table-panel"><div class="table-head"><h2>Recent transactions</h2><button id="refresh-btn" class="btn btn-small btn-outline">Refresh ↻</button></div><div class="table-wrap"><table><thead><tr><th>Transaction</th><th>Customer</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead><tbody id="transactions-body"><tr><td colspan="5" class="empty">Loading transactions…</td></tr></tbody></table></div></div></main><footer class="footer">FlowPay · Educational payment simulation only.</footer><script src="js/common.js"></script><script src="js/admin.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transactions | FlowPay</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Flow<span>Pay</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="products.html">Shop</a>
+      <a class="active" href="admin.html">Dashboard</a>
+      <a class="cart-link" href="cart.html">
+        Cart <span id="cart-count">0</span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <div class="page-heading">
+      <p class="eyebrow">SANDBOX ADMIN</p>
+      <h1>Transactions</h1>
+      <p>Monitor demo orders and payment outcomes.</p>
+    </div>
+
+    <div id="stats" class="stats-grid"></div>
+
+    <div class="panel table-panel">
+      <div class="table-head">
+        <h2>Recent transactions</h2>
+        <button id="refresh-btn" class="btn btn-small btn-outline">
+          Refresh ↻
+        </button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Transaction</th>
+              <th>Customer</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="transactions-body">
+            <tr>
+              <td colspan="5" class="empty">Loading transactions…</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">FlowPay · Educational payment simulation only.</footer>
+  <script src="js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

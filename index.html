@@ -1,12 +1,87 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FlowPay | Payment Sandbox</title><link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlowPay | Payment Sandbox</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header class="site-header"><a class="brand" href="index.html">Flow<span>Pay</span></a><nav><a href="index.html">Home</a><a href="products.html">Shop</a><a href="admin.html">Dashboard</a><a href="auth.html" class="account-link" id="account-link">Sign in</a><a class="cart-link" href="cart.html">Cart <span id="cart-count">0</span></a></nav></header>
-  <main class="hero"><div class="hero-copy"><p class="eyebrow">PAYMENT FLOW SANDBOX</p><h1>Test the checkout.<br><span>Explore every outcome.</span></h1><p>A simple storefront paired with a simulated payment gateway. Try successful, declined and timed-out payment scenarios without real money.</p><a class="btn" href="products.html">Explore products <span>→</span></a><div class="hero-note"><span class="status-dot"></span> Sandbox mode · No real payments</div></div><div class="hero-card"><div class="card-top"><span>PAYMENT SIMULATOR</span><span class="pill">TEST MODE</span></div><div class="amount-label">Demo transaction</div><div class="amount">₹ 1,499.00</div><div class="fake-card"><div class="fake-chip"></div><div class="card-wave-mark" aria-label="Contactless payment symbol">⌁</div><div class="fake-number">•••• &nbsp; •••• &nbsp; •••• &nbsp; 4242</div><div class="fake-bottom"><span>TEST CUSTOMER</span><span>12/30</span></div></div><div class="success-row"><span>✓</span> Secure sandbox simulation</div></div></main>
-  <section class="section"><div class="section-heading"><div><p class="eyebrow">HOW IT WORKS</p><h2>From cart to transaction</h2></div><a class="text-link" href="products.html">Start testing →</a></div><div class="feature-grid"><article class="feature"><div class="feature-icon">01</div><h3>Choose products</h3><p>Browse demo products and add them to your shopping cart.</p></article><article class="feature"><div class="feature-icon">02</div><h3>Run a test payment</h3><p>Select a payment outcome and observe how checkout handles it.</p></article><article class="feature"><div class="feature-icon">03</div><h3>Review transactions</h3><p>View saved orders and payment results in the dashboard.</p></article></div></section>
-  <footer class="footer">FlowPay · Educational payment simulation only.</footer><script src="js/common.js"></script>
-</body></html>
+  <header class="site-header">
+    <a class="brand" href="index.html">Flow<span>Pay</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="products.html">Shop</a>
+      <a href="admin.html">Dashboard</a>
+      <a href="auth.html" class="account-link" id="account-link">Sign in</a>
+      <a class="cart-link" href="cart.html">Cart <span id="cart-count">0</span></a>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">PAYMENT FLOW SANDBOX</p>
+      <h1>Test the checkout.<br><span>Explore every outcome.</span></h1>
+      <p>
+        A simple storefront paired with a simulated payment gateway. Try
+        successful, declined and timed-out payment scenarios without real money.
+      </p>
+      <a class="btn" href="products.html">Explore products <span>→</span></a>
+      <div class="hero-note">
+        <span class="status-dot"></span>
+        Sandbox mode · No real payments
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="card-top">
+        <span>PAYMENT SIMULATOR</span>
+        <span class="pill">TEST MODE</span>
+      </div>
+      <div class="amount-label">Demo transaction</div>
+      <div class="amount">₹ 1,499.00</div>
+      <div class="fake-card">
+        <div class="fake-chip"></div>
+        <div class="card-wave-mark" aria-label="Contactless payment symbol">⌁</div>
+        <div class="fake-number">•••• &nbsp; •••• &nbsp; •••• &nbsp; 4242</div>
+        <div class="fake-bottom">
+          <span>TEST CUSTOMER</span>
+          <span>12/30</span>
+        </div>
+      </div>
+      <div class="success-row"><span>✓</span> Secure sandbox simulation</div>
+    </div>
+  </main>
+
+  <section class="section">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">HOW IT WORKS</p>
+        <h2>From cart to transaction</h2>
+      </div>
+      <a class="text-link" href="products.html">Start testing →</a>
+    </div>
+
+    <div class="feature-grid">
+      <article class="feature">
+        <div class="feature-icon">01</div>
+        <h3>Choose products</h3>
+        <p>Browse demo products and add them to your shopping cart.</p>
+      </article>
+      <article class="feature">
+        <div class="feature-icon">02</div>
+        <h3>Run a test payment</h3>
+        <p>Select a payment outcome and observe how checkout handles it.</p>
+      </article>
+      <article class="feature">
+        <div class="feature-icon">03</div>
+        <h3>Review transactions</h3>
+        <p>View saved orders and payment results in the dashboard.</p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="footer">FlowPay · Educational payment simulation only.</footer>
+  <script src="js/common.js"></script>
+</body>
+</html>

@@ -1,1 +1,89 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Checkout | FlowPay</title><link rel="stylesheet" href="css/style.css"></head><body><header class="site-header"><a class="brand" href="index.html">Flow<span>Pay</span></a><nav><a href="index.html">Home</a><a href="products.html">Shop</a><a href="admin.html">Dashboard</a><a href="auth.html" class="account-link" id="account-link">Sign in</a><a class="cart-link" href="cart.html">Cart <span id="cart-count">0</span></a></nav></header><main class="page narrow"><div class="page-heading"><p class="eyebrow">STEP 2 OF 3</p><h1>Checkout</h1><p>Enter demo customer details to create an order.</p></div><div class="checkout-layout"><form id="checkout-form" class="panel form-panel"><label>Full name<input name="name" required minlength="2" placeholder="Alex Morgan" id="checkout-name"></label><label>Email address<input name="email" type="email" required placeholder="alex@example.com" id="checkout-email"></label><label>Delivery address<textarea name="address" required rows="3" placeholder="Street, city, postal code"></textarea></label><div class="notice">This is a demo checkout. Do not enter real payment or sensitive personal information.</div><button class="btn full" type="submit">Create order & continue →</button></form><aside id="checkout-summary" class="panel summary-panel"></aside></div></main><footer class="footer">FlowPay · Educational payment simulation only.</footer><script src="js/common.js"></script><script>const account=JSON.parse(localStorage.getItem("flowpay_user")||"null");if(account){document.getElementById("checkout-name").value=account.name;document.getElementById("checkout-email").value=account.email;document.getElementById("checkout-name").readOnly=true;document.getElementById("checkout-email").readOnly=true;}</script><script src="js/checkout.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | FlowPay</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Flow<span>Pay</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="products.html">Shop</a>
+      <a href="admin.html">Dashboard</a>
+      <a href="auth.html" class="account-link" id="account-link">Sign in</a>
+      <a class="cart-link" href="cart.html">
+        Cart <span id="cart-count">0</span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="page narrow">
+    <div class="page-heading">
+      <p class="eyebrow">STEP 2 OF 3</p>
+      <h1>Checkout</h1>
+      <p>Enter demo customer details to create an order.</p>
+    </div>
+
+    <div class="checkout-layout">
+      <form id="checkout-form" class="panel form-panel">
+        <label>
+          Full name
+          <input
+            name="name"
+            required
+            minlength="2"
+            placeholder="Alex Morgan"
+            id="checkout-name"
+          >
+        </label>
+        <label>
+          Email address
+          <input
+            name="email"
+            type="email"
+            required
+            placeholder="alex@example.com"
+            id="checkout-email"
+          >
+        </label>
+        <label>
+          Delivery address
+          <textarea
+            name="address"
+            required
+            rows="3"
+            placeholder="Street, city, postal code"
+          ></textarea>
+        </label>
+        <div class="notice">
+          This is a demo checkout. Do not enter real payment or sensitive
+          personal information.
+        </div>
+        <button class="btn full" type="submit">
+          Create order &amp; continue →
+        </button>
+      </form>
+      <aside id="checkout-summary" class="panel summary-panel"></aside>
+    </div>
+  </main>
+
+  <footer class="footer">FlowPay · Educational payment simulation only.</footer>
+  <script src="js/common.js"></script>
+  <script>
+    const account = JSON.parse(
+      localStorage.getItem('flowpay_user') || 'null',
+    );
+
+    if (account) {
+      document.getElementById('checkout-name').value = account.name;
+      document.getElementById('checkout-email').value = account.email;
+      document.getElementById('checkout-name').readOnly = true;
+      document.getElementById('checkout-email').readOnly = true;
+    }
+  </script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

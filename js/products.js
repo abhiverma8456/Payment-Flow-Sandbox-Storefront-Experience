@@ -14,7 +14,13 @@ async function loadProducts() {
               <p>${escapeHTML(product.description)}</p>
               <div class="product-bottom">
                 <span class="price">${money(product.price)}</span>
+<<<<<<< Updated upstream
                 <button class="add-btn" data-add="${escapeHTML(product.id)}">+ Add to cart</button>
+=======
+                <button class="add-btn" data-add="${escapeHTML(product.id)}">
+                  + Add to cart
+                </button>
+>>>>>>> Stashed changes
               </div>
             </div>
           </article>

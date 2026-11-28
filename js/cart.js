@@ -16,7 +16,13 @@ function renderCart() {
           (item) => `
             <div class="cart-row">
               <div>
+<<<<<<< Updated upstream
                 <div class="cart-item-title">${escapeHTML(item.emoji || '🛍️')} ${escapeHTML(item.name)}</div>
+=======
+                <div class="cart-item-title">
+                  ${escapeHTML(item.emoji || '🛍️')} ${escapeHTML(item.name)}
+                </div>
+>>>>>>> Stashed changes
                 <div class="cart-item-sub">${money(item.price)} each</div>
               </div>
               <div class="qty-control">
@@ -24,7 +30,13 @@ function renderCart() {
                 <strong>${item.quantity}</strong>
                 <button data-qty="${escapeHTML(item.id)}" data-change="1">+</button>
               </div>
+<<<<<<< Updated upstream
               <button class="remove-btn" data-remove="${escapeHTML(item.id)}">Remove</button>
+=======
+              <button class="remove-btn" data-remove="${escapeHTML(item.id)}">
+                Remove
+              </button>
+>>>>>>> Stashed changes
             </div>
           `,
         )
