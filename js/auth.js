@@ -1,4 +1,3 @@
-const USER_SESSION_KEY = 'flowpay_user';
 const loginForm = document.getElementById('login-form');
 const registerForm = document.getElementById('register-form');
 const authStatus = document.getElementById('auth-status');
@@ -25,15 +24,6 @@ function switchAuthTab(tab) {
 function showAuthMessage(text, type = 'error') {
   authStatus.textContent = text;
   authStatus.className = 'auth-status ' + type;
-}
-
-async function passwordDigest(password) {
-  const bytes = new TextEncoder().encode(password);
-  const digest = await crypto.subtle.digest('SHA-256', bytes);
-
-  return Array.from(new Uint8Array(digest))
-    .map((byte) => byte.toString(16).padStart(2, '0'))
-    .join('');
 }
 
 document.querySelectorAll('[data-tab]').forEach((button) => {
@@ -81,43 +71,17 @@ registerForm.addEventListener('submit', async (event) => {
   button.disabled = true;
 
   try {
-    const users = await api('/users');
+    const result = await signUpWithEmail({ email, password, name, mobile });
 
-    if (users.some((user) => user.email === email || user.mobile === mobile)) {
+    if (!result.access_token) {
       showAuthMessage(
-        'This email or mobile is already registered. Try logging in.',
+        'Account created. Check your email and confirm it before signing in.',
+        'success',
       );
       return;
     }
 
-    const user = {
-      id: makeId('USR'),
-      name,
-      email,
-      mobile,
-      passwordHash: await passwordDigest(password),
-      createdAt: new Date().toISOString(),
-    };
-
-    await api('/users', {
-      method: 'POST',
-      body: JSON.stringify(user),
-    });
-
-    localStorage.setItem(
-      USER_SESSION_KEY,
-      JSON.stringify({
-        id: user.id,
-        name: user.name,
-        email: user.email,
-        mobile: user.mobile,
-      }),
-    );
-
-    showAuthMessage(
-      'Account created! You are now signed in.',
-      'success',
-    );
+    showAuthMessage('Account created! You are now signed in.', 'success');
     setTimeout(() => {
       location.href =
         new URLSearchParams(location.search).get('next') || 'index.html';
@@ -133,13 +97,11 @@ loginForm.addEventListener('submit', async (event) => {
   event.preventDefault();
 
   const data = new FormData(loginForm);
-  const identifier = data.get('identifier').trim().toLowerCase();
+  const email = data.get('identifier').trim().toLowerCase();
   const password = data.get('password');
 
-  if (!(EMAIL_RE.test(identifier) || MOBILE_RE.test(identifier))) {
-    showAuthMessage(
-      'Enter the email or 10-digit mobile number you registered with.',
-    );
+  if (!EMAIL_RE.test(email)) {
+    showAuthMessage('Enter the email address you registered with.');
     return;
   }
 
@@ -147,28 +109,7 @@ loginForm.addEventListener('submit', async (event) => {
   button.disabled = true;
 
   try {
-    const users = await api('/users');
-    const user = users.find(
-      (item) => item.email === identifier || item.mobile === identifier,
-    );
-
-    if (!user || user.passwordHash !== (await passwordDigest(password))) {
-      showAuthMessage(
-        'Login details are incorrect. Check and try again.',
-      );
-      return;
-    }
-
-    localStorage.setItem(
-      USER_SESSION_KEY,
-      JSON.stringify({
-        id: user.id,
-        name: user.name,
-        email: user.email,
-        mobile: user.mobile,
-      }),
-    );
-
+    await signInWithEmail(email, password);
     showAuthMessage('Login successful. Welcome back!', 'success');
     setTimeout(() => {
       location.href =
@@ -210,8 +151,16 @@ if (existingUser) {
 
   document
     .getElementById('logout-account')
-    .addEventListener('click', () => {
-      localStorage.removeItem(USER_SESSION_KEY);
-      location.reload();
+    .addEventListener('click', async (event) => {
+      const button = event.currentTarget;
+      button.disabled = true;
+
+      try {
+        await signOut();
+        location.reload();
+      } catch (error) {
+        showAuthMessage(error.message);
+        button.disabled = false;
+      }
     });
 }

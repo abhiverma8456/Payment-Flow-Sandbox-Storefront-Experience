@@ -3,10 +3,9 @@ const tbody = document.getElementById('transactions-body');
 
 async function loadDashboard() {
   try {
-    const [transactions] = await Promise.all([
-      api('/transactions?_sort=createdAt&_order=desc'),
-      api('/orders'),
-    ]);
+    const transactions = await api(
+      '/transactions?select=*&order=created_at.desc',
+    );
 
     const total = transactions.reduce(
       (sum, item) => sum + Number(item.amount || 0),
@@ -65,7 +64,7 @@ async function loadDashboard() {
     stats.innerHTML = `
       <div class="panel">
         ${escapeHTML(error.message)}<br>
-        <small>Start JSON Server as described in README.</small>
+        <small>Check your Supabase key, table schema, and row-level security policies.</small>
       </div>
     `;
     tbody.innerHTML = '';
@@ -73,4 +72,9 @@ async function loadDashboard() {
 }
 
 document.getElementById('refresh-btn').addEventListener('click', loadDashboard);
-loadDashboard();
+
+if (!getCurrentUser()) {
+  location.href = 'auth.html?next=admin.html';
+} else {
+  loadDashboard();
+}

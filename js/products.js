@@ -33,7 +33,7 @@ async function loadProducts() {
     productGrid.innerHTML = `
       <div class="panel">
         ${escapeHTML(error.message)}<br>
-        <small>Start JSON Server using the README instructions.</small>
+        <small>Check your Supabase key and products table configuration.</small>
       </div>
     `;
   }

@@ -12,7 +12,7 @@ async function showResult() {
   }
 
   try {
-    const transaction = await api('/transactions/' + encodeURIComponent(id));
+    const transaction = await apiRecord('transactions', id);
     const success = transaction.status === 'success';
     const pending = transaction.status === 'pending';
 

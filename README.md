@@ -1,95 +1,44 @@
 # FlowPay — Payment Flow Sandbox & Storefront Experience
 
-A beginner-friendly college project built using **HTML, CSS, JavaScript and JSON Server**. It includes a demo storefront, shopping cart, checkout, simulated payment outcomes, and a transaction dashboard.
+A browser-based storefront and payment simulator built with HTML, CSS, JavaScript, and Supabase. It includes a product catalog, cart, checkout, simulated payment outcomes, and a customer transaction dashboard.
 
-> This is an educational sandbox. It does not connect to a real payment provider and does not process real money. Do not enter real payment details.
+> This is an educational sandbox. It does not connect to a real payment provider or process real money. Do not enter real payment or sensitive personal information.
 
-## Requirements
+## Configure Supabase
 
-- Node.js and npm installed
-- VS Code (recommended)
+1. In Supabase, open **Project Settings → API Keys** and copy the project's **publishable key** (or legacy `anon` key).
+2. In `js/common.js`, replace `YOUR_SUPABASE_PUBLISHABLE_KEY` in `SUPABASE_KEY` with that key.
+   - Never use or expose the `service_role` key in browser code.
+3. Open the Supabase SQL Editor and run [`supabase/setup.sql`](supabase/setup.sql). It creates the expected tables, enables row-level security, adds owner-scoped policies, and seeds the six demo products.
+   - If you already created these tables, compare their column names and types with the SQL first. The script adds missing `user_id` columns to existing orders and transactions tables; `CREATE TABLE IF NOT EXISTS` does not add other missing columns.
+   - Review any existing RLS policies on these tables. Supabase combines permissive policies, so remove or tighten old policies that grant broader access.
+4. In **Authentication → URL Configuration**, set the local app URL as the Site URL and allow it as a Redirect URL. Email confirmation may be enabled; when enabled, users must confirm their email before signing in.
 
 ## Run the project
 
 1. Open this folder in VS Code.
-2. Open a terminal in the project folder.
-3. Install JSON Server:
-
-   ```bash
-   npm install
-   ```
-
-4. Start the JSON Server API:
-
-   ```bash
-   npm run db
-   ```
-
-5. Open a **second terminal** and start a static local server. If you have VS Code Live Server, right-click `index.html` and select **Open with Live Server**. Alternatively install and use:
+2. Start a static web server. For example, use the VS Code Live Server extension and open `index.html`, or run:
 
    ```bash
    npx serve .
    ```
 
-6. Open the local URL shown by Live Server / `serve`.
+3. Open the local URL shown by the server.
 
-## API endpoints
+The app calls Supabase directly; no local JSON Server is used. `db.json` remains only as the original sample fixture.
 
-- `GET /products` — list products
-- `GET /orders` — list orders
-- `POST /orders` — create order
-- `PATCH /orders/:id` — update order status
-- `GET /transactions` — list transactions
-- `POST /transactions` — save simulated transaction
-- `GET /scenarios` — available sandbox scenarios
+## Database schema
 
-JSON Server runs at `http://localhost:3000` by default.
+- `products`: identity `id`, `name`, `description`, `price`, `emoji`, `stock`
+- `orders`: identity `id`, `user_id`, `customer` (JSON), `items` (JSON), `total`, `status`, `created_at`, `transaction_id`
+- `transactions`: identity `id`, `user_id`, `order_id`, `customer_name`, `amount`, `status`, `scenario`, `created_at`, `message`
 
-## Project structure
+Database columns use `snake_case`; the browser helper maps them to the app's `camelCase` fields. Accounts are managed by Supabase Auth; the app does not read or write a public `users` table. RLS lets visitors read products and lets signed-in customers access only their own orders and transactions.
 
-```text
-payment-flow-sandbox/
-├── index.html
-├── products.html
-├── cart.html
-├── checkout.html
-├── payment.html
-├── success.html
-├── admin.html
-├── db.json
-├── package.json
-├── README.md
-├── css/
-│   └── style.css
-└── js/
-    ├── common.js
-    ├── products.js
-    ├── cart.js
-    ├── checkout.js
-    ├── payment.js
-    ├── result.js
-    └── admin.js
-```
+## Account and payment behavior
 
-## Test scenarios
-
-- **Success**: marks the order and transaction as successful.
-- **Declined**: saves a failed transaction.
-- **Timeout**: saves a pending transaction.
-
-Cart contents are held in browser `localStorage`; products, orders and transactions are stored through JSON Server in `db.json`.
-
-## Account registration and login
-- Open `auth.html` to register or sign in.
-- Registration requires a valid email, a 10-digit Indian mobile number, and a password containing at least 8 characters with uppercase, lowercase and a number.
-- Login accepts the same registered email OR mobile number and password.
-- User profiles are stored in the JSON Server `users` collection; the demo password is hashed with browser SHA-256 before saving.
-- Checkout requires a signed-in demo account and prefills its name/email.
-
-**Security note:** This is a classroom prototype. JSON Server is not a secure authentication backend; client-side hashing and localStorage sessions are not production-grade. Never use a real/reused password or store real payment card data.
-
-## Order amount and date/time
-
-The cart total is calculated from product price × quantity. Checkout saves that calculated total on the order; the payment simulator reads the saved order total and records the same amount in the transaction. Admin and result pages display timestamps in India Standard Time (Asia/Kolkata). Timestamps are generated by the browser clock, so ensure your Mac date, time, and time zone are set correctly.
-
-The sign-in and registration forms are mutually exclusive; use the tabs to switch between them. A custom, original SVG background is included under `assets/`.
+- Create an account with an email, Indian mobile number, and password. Supabase Auth handles passwords; the mobile number is saved as user metadata for checkout.
+- Sign in with email and password. Phone sign-in would require a separately configured Supabase phone-auth provider.
+- Orders and simulated transactions are stored in Supabase and tied to the signed-in user. The dashboard shows that user's own transactions.
+- Payment outcomes (success, declined, timeout) are simulated only.
+- Cart contents are stored in browser `localStorage`.

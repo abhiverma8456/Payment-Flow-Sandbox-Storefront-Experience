@@ -2,12 +2,5 @@
   "name": "payment-flow-sandbox",
   "version": "1.0.0",
   "private": true,
-  "description": "HTML, CSS, JavaScript and JSON Server payment sandbox demo",
-  "scripts": {
-    "db": "node ./node_modules/json-server/lib/cli/bin.js --watch db.json",
-    "db:modern": "node ./node_modules/json-server/lib/cli/bin.js db.json"
-  },
-  "devDependencies": {
-    "json-server": "^0.17.4"
-  }
+  "description": "HTML, CSS, JavaScript and Supabase payment sandbox demo"
 }

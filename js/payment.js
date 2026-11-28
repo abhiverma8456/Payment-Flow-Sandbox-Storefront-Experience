@@ -13,7 +13,7 @@ async function initPayment() {
   }
 
   try {
-    order = await api('/orders/' + encodeURIComponent(id));
+    order = await apiRecord('orders', id);
     orderBox.innerHTML = `
       <div class="order-line">
         <span>Order ID</span>
@@ -64,7 +64,7 @@ document.querySelectorAll('[data-scenario]').forEach((button) => {
           : 'pending';
 
     const transaction = {
-      id: makeId('TXN'),
+      user_id: order.userId,
       orderId: order.id,
       customerName: order.customer.name,
       amount: order.total,
@@ -83,25 +83,34 @@ document.querySelectorAll('[data-scenario]').forEach((button) => {
     disableScenarioButtons(true);
 
     try {
-      await api('/transactions', {
+      const createdTransactions = await api('/transactions', {
         method: 'POST',
         body: JSON.stringify(transaction),
       });
-      await api('/orders/' + encodeURIComponent(order.id), {
+      const createdTransaction = createdTransactions[0];
+      if (!createdTransaction?.id) {
+        throw new Error('Supabase did not return the new transaction ID.');
+      }
+
+      await api('/orders?id=eq.' + encodeURIComponent(order.id), {
         method: 'PATCH',
         body: JSON.stringify({
           status,
-          transactionId: transaction.id,
+          transactionId: String(createdTransaction.id),
         }),
       });
 
-      localStorage.setItem('flowpay_last_transaction', transaction.id);
+      localStorage.setItem(
+        'flowpay_last_transaction',
+        String(createdTransaction.id),
+      );
       if (status === 'success') {
         saveCart([]);
       }
 
       location.href =
-        'success.html?transaction=' + encodeURIComponent(transaction.id);
+        'success.html?transaction=' +
+        encodeURIComponent(createdTransaction.id);
     } catch (error) {
       message.textContent = error.message;
       disableScenarioButtons(false);

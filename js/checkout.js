@@ -40,7 +40,7 @@ if (!signedUser) {
 
     const data = new FormData(form);
     const order = {
-      id: makeId('ORD'),
+      user_id: signedUser.id,
       customer: {
         name: signedUser.name || data.get('name').trim(),
         email: signedUser.email || data.get('email').trim(),
@@ -58,11 +58,16 @@ if (!signedUser) {
     button.textContent = 'Creating order…';
 
     try {
-      await api('/orders', {
+      const createdOrders = await api('/orders', {
         method: 'POST',
         body: JSON.stringify(order),
       });
-      localStorage.setItem(CURRENT_ORDER_KEY, order.id);
+      const createdOrder = createdOrders[0];
+      if (!createdOrder?.id) {
+        throw new Error('Supabase did not return the new order ID.');
+      }
+
+      localStorage.setItem(CURRENT_ORDER_KEY, String(createdOrder.id));
       location.href = 'payment.html';
     } catch (error) {
       alert(error.message);

@@ -73,9 +73,7 @@
   <footer class="footer">FlowPay · Educational payment simulation only.</footer>
   <script src="js/common.js"></script>
   <script>
-    const account = JSON.parse(
-      localStorage.getItem('flowpay_user') || 'null',
-    );
+    const account = getCurrentUser();
 
     if (account) {
       document.getElementById('checkout-name').value = account.name;
