@@ -74,7 +74,10 @@ registerForm.addEventListener('submit', async (event) => {
     const result = await signUpWithEmail({ email, password, name, mobile });
 
     if (!result.access_token) {
-      await signInWithEmail(email, password);
+      showAuthMessage(
+        'Email confirmation is enabled in Supabase. Disable Confirm email in Authentication → Sign In / Providers → Email.',
+      );
+      return;
     }
 
     showAuthMessage('Account created! You are now signed in.', 'success');
