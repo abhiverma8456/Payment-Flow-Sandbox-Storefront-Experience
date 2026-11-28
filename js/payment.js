@@ -8,11 +8,7 @@ async function initPayment() {
   if (!id) {
     orderBox.innerHTML =
       '<p>No active order found. <a href="products.html">Start shopping</a>.</p>';
-<<<<<<< Updated upstream
-    disableScenarios(true);
-=======
     disableScenarioButtons(true);
->>>>>>> Stashed changes
     return;
   }
 
@@ -41,11 +37,7 @@ async function initPayment() {
   }
 }
 
-<<<<<<< Updated upstream
-function disableScenarios(disabled) {
-=======
 function disableScenarioButtons(disabled) {
->>>>>>> Stashed changes
   document.querySelectorAll('[data-scenario]').forEach((button) => {
     button.disabled = disabled;
   });
@@ -88,11 +80,7 @@ document.querySelectorAll('[data-scenario]').forEach((button) => {
     };
 
     message.textContent = 'Simulating payment…';
-<<<<<<< Updated upstream
-    disableScenarios(true);
-=======
     disableScenarioButtons(true);
->>>>>>> Stashed changes
 
     try {
       await api('/transactions', {
@@ -116,11 +104,7 @@ document.querySelectorAll('[data-scenario]').forEach((button) => {
         'success.html?transaction=' + encodeURIComponent(transaction.id);
     } catch (error) {
       message.textContent = error.message;
-<<<<<<< Updated upstream
-      disableScenarios(false);
-=======
       disableScenarioButtons(false);
->>>>>>> Stashed changes
     }
   });
 });

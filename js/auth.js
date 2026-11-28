@@ -3,17 +3,11 @@ const loginForm = document.getElementById('login-form');
 const registerForm = document.getElementById('register-form');
 const authStatus = document.getElementById('auth-status');
 
-<<<<<<< Updated upstream
 const EMAIL_RE =
   /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 const MOBILE_RE = /^[6-9]\d{9}$/;
 const PASSWORD_RE =
   /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
-=======
-const EMAIL_RE = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-const MOBILE_RE = /^[6-9]\d{9}$/;
-const PASSWORD_RE = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
->>>>>>> Stashed changes
 
 function switchAuthTab(tab) {
   document.querySelectorAll('.auth-tab').forEach((button) => {
@@ -124,10 +118,6 @@ registerForm.addEventListener('submit', async (event) => {
       'Account created! You are now signed in.',
       'success',
     );
-<<<<<<< Updated upstream
-
-=======
->>>>>>> Stashed changes
     setTimeout(() => {
       location.href =
         new URLSearchParams(location.search).get('next') || 'index.html';
@@ -180,10 +170,6 @@ loginForm.addEventListener('submit', async (event) => {
     );
 
     showAuthMessage('Login successful. Welcome back!', 'success');
-<<<<<<< Updated upstream
-
-=======
->>>>>>> Stashed changes
     setTimeout(() => {
       location.href =
         new URLSearchParams(location.search).get('next') || 'index.html';

@@ -3,11 +3,7 @@ const tbody = document.getElementById('transactions-body');
 
 async function loadDashboard() {
   try {
-<<<<<<< Updated upstream
     const [transactions] = await Promise.all([
-=======
-    const [transactions, orders] = await Promise.all([
->>>>>>> Stashed changes
       api('/transactions?_sort=createdAt&_order=desc'),
       api('/orders'),
     ]);
@@ -16,21 +12,9 @@ async function loadDashboard() {
       (sum, item) => sum + Number(item.amount || 0),
       0,
     );
-<<<<<<< Updated upstream
     const success = transactions.filter((item) => item.status === 'success').length;
     const failed = transactions.filter((item) => item.status === 'failed').length;
     const pending = transactions.filter((item) => item.status === 'pending').length;
-=======
-    const successful = transactions.filter(
-      (item) => item.status === 'success',
-    ).length;
-    const failed = transactions.filter(
-      (item) => item.status === 'failed',
-    ).length;
-    const pending = transactions.filter(
-      (item) => item.status === 'pending',
-    ).length;
->>>>>>> Stashed changes
 
     stats.innerHTML = `
       <div class="stat-card">
@@ -43,11 +27,7 @@ async function loadDashboard() {
       </div>
       <div class="stat-card">
         <div class="stat-label">Successful</div>
-<<<<<<< Updated upstream
         <div class="stat-value">${success}</div>
-=======
-        <div class="stat-value">${successful}</div>
->>>>>>> Stashed changes
       </div>
       <div class="stat-card">
         <div class="stat-label">Failed / pending</div>
@@ -71,15 +51,11 @@ async function loadDashboard() {
             </td>
             <td>${escapeHTML(item.customerName)}</td>
             <td>${money(item.amount)}</td>
-<<<<<<< Updated upstream
-            <td><span class="status status-${item.status}">${escapeHTML(item.status)}</span></td>
-=======
             <td>
               <span class="status status-${item.status}">
                 ${escapeHTML(item.status)}
               </span>
             </td>
->>>>>>> Stashed changes
             <td>${formatDateTime(item.createdAt)}</td>
           </tr>
         `,

@@ -12,13 +12,7 @@ async function showResult() {
   }
 
   try {
-<<<<<<< Updated upstream
-    const transaction = await api(
-      '/transactions/' + encodeURIComponent(id),
-    );
-=======
     const transaction = await api('/transactions/' + encodeURIComponent(id));
->>>>>>> Stashed changes
     const success = transaction.status === 'success';
     const pending = transaction.status === 'pending';
 
