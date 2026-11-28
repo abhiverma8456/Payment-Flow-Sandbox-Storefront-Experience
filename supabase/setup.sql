@@ -13,6 +13,7 @@ create table if not exists public.orders (
   customer jsonb not null,
   items jsonb not null,
   total numeric(10, 2) not null check (total >= 0),
+  total_amount numeric(10, 2) not null default 0,
   status text not null default 'created',
   created_at timestamptz not null default now(),
   transaction_id text
@@ -39,6 +40,8 @@ alter table public.orders
   add column if not exists items jsonb;
 alter table public.orders
   add column if not exists total numeric(10, 2);
+alter table public.orders
+  add column if not exists total_amount numeric(10, 2) not null default 0;
 alter table public.orders
   add column if not exists status text;
 alter table public.orders

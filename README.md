@@ -30,7 +30,7 @@ The app calls Supabase directly; no local JSON Server is used. `db.json` remains
 ## Database schema
 
 - `products`: identity `id`, `name`, `description`, `price`, `emoji`, `stock`
-- `orders`: identity `id`, `user_id`, `customer` (JSON), `items` (JSON), `total`, `status`, `created_at`, `transaction_id`
+- `orders`: identity `id`, `user_id`, `customer` (JSON), `items` (JSON), `total`, `total_amount` (legacy compatibility), `status`, `created_at`, `transaction_id`
 - `transactions`: identity `id`, `user_id`, `order_id`, `customer_name`, `amount`, `status`, `scenario`, `created_at`, `message`
 
 Database columns use `snake_case`; the browser helper maps them to the app's `camelCase` fields. Accounts are managed by Supabase Auth; the app does not read or write a public `users` table. RLS lets visitors read products and lets signed-in customers access only their own orders and transactions.

@@ -39,6 +39,7 @@ if (!signedUser) {
     }
 
     const data = new FormData(form);
+    const total = cartTotal();
     const order = {
       user_id: signedUser.id,
       customer: {
@@ -48,7 +49,8 @@ if (!signedUser) {
         address: data.get('address').trim(),
       },
       items: getCart(),
-      total: cartTotal(),
+      total,
+      totalAmount: total,
       status: 'created',
       createdAt: new Date().toISOString(),
     };
