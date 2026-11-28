@@ -1,0 +1,13 @@
+{
+  "name": "payment-flow-sandbox",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HTML, CSS, JavaScript and JSON Server payment sandbox demo",
+  "scripts": {
+    "db": "json-server --watch db.json",
+    "db:modern": "json-server db.json"
+  },
+  "devDependencies": {
+    "json-server": "^0.17.4"
+  }
+}

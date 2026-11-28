@@ -1,0 +1,109 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "name": "Wireless Headphones",
+      "description": "Everyday wireless audio with comfortable ear cups.",
+      "price": 1499,
+      "emoji": "🎧",
+      "stock": 20
+    },
+    {
+      "id": "2",
+      "name": "Smart Watch",
+      "description": "A lightweight smartwatch for your daily routine.",
+      "price": 1999,
+      "emoji": "⌚",
+      "stock": 15
+    },
+    {
+      "id": "3",
+      "name": "Bluetooth Speaker",
+      "description": "Portable sound for your desk or travel.",
+      "price": 999,
+      "emoji": "🔊",
+      "stock": 25
+    },
+    {
+      "id": "4",
+      "name": "Travel Backpack",
+      "description": "A practical backpack for campus and commuting.",
+      "price": 1299,
+      "emoji": "🎒",
+      "stock": 12
+    },
+    {
+      "id": "5",
+      "name": "Mechanical Keyboard",
+      "description": "A compact keyboard for work and gaming.",
+      "price": 2499,
+      "emoji": "⌨️",
+      "stock": 10
+    },
+    {
+      "id": "6",
+      "name": "Desk Lamp",
+      "description": "A clean, adjustable lamp for your study desk.",
+      "price": 799,
+      "emoji": "💡",
+      "stock": 18
+    }
+  ],
+  "orders": [
+    {
+      "id": "ORD-mwzxkleb-MDJRO",
+      "customer": {
+        "name": "Abhishek Verma",
+        "email": "abhiverma97190@gmail.com",
+        "mobile": "9027845679",
+        "address": "near GLA University Mathura"
+      },
+      "items": [
+        {
+          "id": "2",
+          "name": "Smart Watch",
+          "price": 1999,
+          "emoji": "⌚",
+          "quantity": 3
+        }
+      ],
+      "total": 5997,
+      "status": "success",
+      "createdAt": "2026-11-28T04:49:09.203Z",
+      "transactionId": "TXN-mwzxknbh-9DKR7"
+    }
+  ],
+  "transactions": [
+    {
+      "id": "TXN-mwzxknbh-9DKR7",
+      "orderId": "ORD-mwzxkleb-MDJRO",
+      "customerName": "Abhishek Verma",
+      "amount": 5997,
+      "status": "success",
+      "scenario": "success",
+      "createdAt": "2026-11-28T04:49:11.693Z",
+      "message": "Payment approved"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "1",
+      "name": "Success",
+      "status": "success",
+      "description": "Payment approved"
+    },
+    {
+      "id": "2",
+      "name": "Declined",
+      "status": "failed",
+      "description": "Payment declined by simulated bank"
+    },
+    {
+      "id": "3",
+      "name": "Timeout",
+      "status": "pending",
+      "description": "Gateway response timed out"
+    }
+  ],
+  "users": []
+}
